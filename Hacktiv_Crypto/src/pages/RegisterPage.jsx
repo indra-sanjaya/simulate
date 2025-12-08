@@ -63,13 +63,15 @@ export default function RegisterPage() {
           />
         </div>
         <button type="submit" className="btn btn-primary">
-          <Link to={"/register"}>Register</Link>
+          <Link className="text-white" to={"/register"}>
+            Register
+          </Link>
         </button>
         <br />
         <label className="form-check-label" htmlFor="exampleCheck1">
-            Do you have an account? 
-            <Link to={"/login"}>Login</Link>
-          </label>
+          Do you have an account?
+          <Link to={"/login"}>Login</Link>
+        </label>
       </form>
     </div>
   );

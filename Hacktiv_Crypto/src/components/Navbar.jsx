@@ -26,7 +26,7 @@ export default function Navbar() {
           <span className="navbar-toggler-icon" />
         </button>
         <Link className="btn" to={"/"}>
-        HackCrypto
+          HackCrypto
         </Link>
         <button onClick={handleLogout} className="btn btn-secondary">
           Logout

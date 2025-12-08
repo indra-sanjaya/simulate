@@ -1,30 +1,31 @@
-import axios from 'axios'
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import axios from "axios";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router";
 
 export default function LoginPage() {
-  const navigate = useNavigate()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
     try {
-      const response = await axios.post("https://api.p2.lc2s6.foxhub.space/login", {
-        email,
-        password
-      })
-      localStorage.setItem("token", response.data.access_token)
-      navigate("/")
-
-    } catch(error){
+      const response = await axios.post(
+        "https://api.p2.lc2s6.foxhub.space/login",
+        {
+          email,
+          password,
+        }
+      );
+      localStorage.setItem("token", response.data.access_token);
+      navigate("/");
+    } catch (error) {
       console.log(error, "Error Login");
-      
     }
-  }
+  };
 
   if (localStorage.getItem("token")) {
-    navigate("/")
+    navigate("/");
   }
 
   return (
@@ -33,7 +34,7 @@ export default function LoginPage() {
         className="container w-50 my-5 p-5 bg-primary-subtle"
         onSubmit={handleSubmit}
       >
-        <h1>Login</h1>
+        <h1>HackCrypto</h1>
         <div className="mb-3">
           <label htmlFor="exampleInputEmail1" className="form-label">
             Email
@@ -57,14 +58,16 @@ export default function LoginPage() {
           />
         </div>
         <button type="submit" className="btn btn-primary">
-          <Link to={"/login"}></Link>Submit
+          <Link className="text-white" to={"/login"}>
+            Login
+          </Link>
         </button>
-        
+
         <br />
         <label className="form-check-label" htmlFor="exampleCheck1">
-            Don't have an account yet? <Link to={"/register"}>Register</Link>
-          </label>
+          Don't have an account yet? <Link to={"/register"}>Register</Link>
+        </label>
       </form>
-    </div>  
-  )
+    </div>
+  );
 }
